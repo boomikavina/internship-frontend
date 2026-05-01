@@ -49,10 +49,10 @@ function Internships() {
 
       // Load profile and internships together
       const [profileRes, internshipsRes] = await Promise.all([
-        axios.get("http://localhost:5000/api/student/profile", {
+        axios.get("https://internship-backend-colm.onrender.com/api/student/profile", {
           headers: { Authorization: "Bearer " + token }
         }).catch(function() { return { data: null }; }),
-        axios.get("http://localhost:5000/api/student/internships", {
+        axios.get("https://internship-backend-colm.onrender.com/api/student/internships", {
           headers: { Authorization: "Bearer " + token }
         })
       ]);
@@ -73,7 +73,7 @@ function Internships() {
     try {
       const token = localStorage.getItem("token");
       await axios.post(
-        "http://localhost:5000/api/applications/apply",
+        "https://internship-backend-colm.onrender.com/api/applications/apply",
         { internshipId: item._id },
         { headers: { Authorization: "Bearer " + token } }
       );

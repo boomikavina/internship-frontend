@@ -37,7 +37,7 @@ function PostInternship() {
       }
 
       await axios.post(
-        "http://localhost:5000/api/company/internship",
+        "https://internship-backend-colm.onrender.com/api/company/internship",
         form,
         { headers: { Authorization: "Bearer " + token } }
       );

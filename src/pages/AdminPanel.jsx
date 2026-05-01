@@ -27,7 +27,7 @@ function AdminPanel() {
       }
 
       const res = await axios.get(
-        "http://localhost:5000/api/admin/stats",
+        "https://internship-backend-colm.onrender.com/api/admin/stats",
         { headers: { Authorization: "Bearer " + token } }
       );
 
@@ -48,7 +48,7 @@ function AdminPanel() {
     try {
       const token = localStorage.getItem("token");
       await axios.delete(
-        "http://localhost:5000/api/admin/internship/" + id,
+        "https://internship-backend-colm.onrender.com/api/admin/internship/" + id,
         { headers: { Authorization: "Bearer " + token } }
       );
       setInternships(internships.filter(function(i) {
@@ -64,7 +64,7 @@ function AdminPanel() {
     try {
       const token = localStorage.getItem("token");
       await axios.delete(
-        "http://localhost:5000/api/admin/user/" + id,
+        "https://internship-backend-colm.onrender.com/api/admin/user/" + id,
         { headers: { Authorization: "Bearer " + token } }
       );
       setStudents(students.filter(function(s) {

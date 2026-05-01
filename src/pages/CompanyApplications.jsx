@@ -13,7 +13,7 @@ function CompanyApplications() {
     try {
       const token = localStorage.getItem("token");
       const res = await axios.get(
-        "http://localhost:5000/api/applications/company-applications",
+        "https://internship-backend-colm.onrender.com/api/applications/company-applications",
         { headers: { Authorization: "Bearer " + token } }
       );
       setApplications(res.data.applications || []);
@@ -28,7 +28,7 @@ function CompanyApplications() {
     try {
       const token = localStorage.getItem("token");
       await axios.put(
-        "http://localhost:5000/api/applications/status/" + id,
+        "https://internship-backend-colm.onrender.com/api/applications/status/" + id,
         { status: status },
         { headers: { Authorization: "Bearer " + token } }
       );

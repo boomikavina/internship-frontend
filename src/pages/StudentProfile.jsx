@@ -44,7 +44,7 @@ function StudentProfile() {
 
       // Step 1 - save profile
       const saveRes = await axios.post(
-        "http://localhost:5000/api/student/profile",
+        "https://internship-backend-colm.onrender.com/api/student/profile",
         data,
         {
           headers: {
@@ -59,7 +59,7 @@ function StudentProfile() {
         setMessage("Resume uploaded! Extracting skills with AI...");
         try {
           const parseRes = await axios.post(
-            "http://localhost:8000/parse-resume",
+            "https://ai-engine-mpus.onrender.com/parse-resume",
             { resume_url: saveRes.data.profile.resume }
           );
 

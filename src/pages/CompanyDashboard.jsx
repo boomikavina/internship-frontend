@@ -23,7 +23,7 @@ function CompanyDashboard() {
       }
 
       const res = await axios.get(
-        "http://localhost:5000/api/company/internships",
+        "https://internship-backend-colm.onrender.com/api/company/internships",
         { headers: { Authorization: "Bearer " + token } }
       );
 
@@ -47,7 +47,7 @@ function CompanyDashboard() {
     try {
       const token = localStorage.getItem("token");
       await axios.delete(
-        "http://localhost:5000/api/company/internship/" + id,
+        "https://internship-backend-colm.onrender.com/api/company/internship/" + id,
         { headers: { Authorization: "Bearer " + token } }
       );
       setInternships(internships.filter(function(i) {

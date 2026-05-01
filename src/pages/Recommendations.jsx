@@ -26,13 +26,13 @@ function Recommendations() {
 
       // Load profile, recommendations and applications together
       const [profileRes, aiRes, appsRes] = await Promise.all([
-        axios.get("http://localhost:5000/api/student/profile", {
+        axios.get("https://internship-backend-colm.onrender.com/api/student/profile", {
           headers: { Authorization: "Bearer " + token }
         }),
-        axios.post("http://localhost:8000/recommend", {
+        axios.post("https://ai-engine-mpus.onrender.com/recommend", {
           student_id: "load_after_profile"
         }).catch(function() { return { data: { recommendations: [] } }; }),
-        axios.get("http://localhost:5000/api/applications/my-applications", {
+        axios.get("https://internship-backend-colm.onrender.com/api/applications/my-applications", {
           headers: { Authorization: "Bearer " + token }
         }).catch(function() { return { data: { applications: [] } }; })
       ]);
@@ -44,7 +44,7 @@ function Recommendations() {
       // Now get recommendations with real student ID
       const userId = profileData.userId || profileData._id;
       const realAiRes = await axios.post(
-        "http://localhost:8000/recommend",
+        "https://ai-engine-mpus.onrender.com/recommend",
         { student_id: userId.toString() }
       );
 
@@ -75,13 +75,13 @@ function Recommendations() {
     try {
       const token = localStorage.getItem("token");
       await axios.post(
-        "http://localhost:5000/api/applications/apply",
+        "https://internship-backend-colm.onrender.com/api/applications/apply",
         { internshipId: item._id },
         { headers: { Authorization: "Bearer " + token } }
       );
       // Reload applications
       const appsRes = await axios.get(
-        "http://localhost:5000/api/applications/my-applications",
+        "https://internship-backend-colm.onrender.com/api/applications/my-applications",
         { headers: { Authorization: "Bearer " + token } }
       );
       setMyApplications(appsRes.data.applications || []);
