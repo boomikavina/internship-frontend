@@ -25,7 +25,7 @@ function Recommendations() {
       }
 
       // Load profile, recommendations and applications together
-      const [profileRes, aiRes, appsRes] = await Promise.all([
+      const [profileRes, , appsRes] = await Promise.all([
         axios.get("https://internship-backend-colm.onrender.com/api/student/profile", {
           headers: { Authorization: "Bearer " + token }
         }),
